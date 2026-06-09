@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Julho em Cartaz | Hollywood Inn | Ativações Ajustadas</title>
+  <meta name="description" content="Site de apresentação da campanha Julho em Cartaz do Hollywood Inn." />
+  <style>
+    :root {
+      --bg: #07040a;
+      --bg2: #15080e;
+      --red: #c9152b;
+      --red2: #ff3150;
+      --gold: #f7c85b;
+      --gold2: #ffefac;
+      --cream: #fff2d2;
+      --ink: #15050b;
+      --pink: #ff4fc4;
+      --blue: #26c8ff;
+      --green: #53ff9d;
+      --purple: #7a35ff;
+      --muted: rgba(255, 242, 210, .72);
+      --glass: rgba(255,255,255,.08);
+      --glass2: rgba(255,255,255,.12);
+      --line: rgba(247, 200, 91, .26);
+      --shadow: 0 30px 80px rgba(0,0,0,.55);
+      --radius: 28px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(255,49,80,.35), transparent 32%),
+        radial-gradient(circle at 88% 18%, rgba(38,200,255,.24), transparent 28%),
+        radial-gradient(circle at 45% 80%, rgba(255,79,196,.20), transparent 26%),
+        linear-gradient(180deg, var(--bg), #11060b 42%, #060307 100%);
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .13;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.10) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: radial-gradient(circle at center, black, transparent 72%);
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: .12;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent 0,
+        transparent 5px,
+        rgba(255,255,255,.18) 6px,
+        transparent 7px
+      );
+      mix-blend-mode: screen;
+    }
+
+    .page { position: relative; z-index: 2; }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: rgba(7,4,10,.74);
+      border-bottom: 1px solid rgba(247,200,91,.20);
+    }
+
+    .nav-inner {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #19060a;
+      background:
+        radial-gradient(circle at 30% 25%, #fff9d8, var(--gold) 45%, #b66d11 100%);
+      box-shadow: 0 0 26px rgba(247,200,91,.45);
+      font-weight: 1000;
+    }
+
+
+
+    .brand-logo {
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 30% 20%, rgba(255,255,255,.92), rgba(247,200,91,.18) 48%, rgba(201,21,43,.20) 100%);
+      border: 1px solid rgba(247,200,91,.42);
+    }
+
+    .brand-logo img,
+    .signature-logo img,
+    .hero-logo-seal img,
+    .ticket-logo img,
+    .footer-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 0 18px rgba(247,200,91,.30));
+    }
+
+    .brand-logo img { padding: 7px; }
+    .brand-logo span { display: none; }
+
+    .campaign-signature {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+      padding: 12px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(247,200,91,.24);
+      background: linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.04));
+      box-shadow: 0 18px 50px rgba(0,0,0,.24);
+    }
+
+    .signature-logo {
+      width: 112px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+    }
+
+    .campaign-signature span {
+      color: rgba(255,242,210,.74);
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-size: 11px;
+      font-weight: 1000;
+    }
+
+    .logo-watermark {
+      position: absolute;
+      right: -70px;
+      top: 32px;
+      width: min(420px, 46vw);
+      height: 220px;
+      opacity: .055;
+      pointer-events: none;
+      transform: rotate(-10deg);
+      z-index: 1;
+      filter: grayscale(1) contrast(1.4);
+    }
+
+    .logo-watermark img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .hero-logo-seal {
+      position: absolute;
+      top: 92px;
+      left: 50%;
+      width: 138px;
+      height: 138px;
+      transform: translateX(-50%) rotate(-7deg);
+      border-radius: 50%;
+      padding: 17px;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 50% 38%, rgba(255,255,255,.95), rgba(247,200,91,.22) 48%, rgba(201,21,43,.32) 100%),
+        #160509;
+      border: 2px solid rgba(247,200,91,.64);
+      box-shadow:
+        0 26px 70px rgba(0,0,0,.45),
+        0 0 0 8px rgba(247,200,91,.08),
+        0 0 46px rgba(247,200,91,.26);
+      z-index: 8;
+    }
+
+    .hero-logo-seal::after {
+      content: "estreia";
+      position: absolute;
+      bottom: -12px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      color: #18050a;
+      background: var(--gold);
+      font-size: 10px;
+      font-weight: 1000;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      box-shadow: 0 10px 24px rgba(0,0,0,.32);
+    }
+
+    .ticket-logo {
+      width: 118px;
+      height: 46px;
+      padding: 6px 10px;
+      border-radius: 14px;
+      background: rgba(0,0,0,.22);
+      border: 1px solid rgba(247,200,91,.22);
+    }
+
+    .nav a {
+      color: rgba(255,242,210,.82);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      margin-left: 18px;
+    }
+
+    .nav a:hover { color: var(--gold); }
+
+    .hero {
+      min-height: calc(100vh - 74px);
+      display: grid;
+      place-items: center;
+      padding: 80px 16px 44px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .spotlight {
+      position: absolute;
+      width: 460px;
+      height: 900px;
+      background: linear-gradient(180deg, rgba(247,200,91,.44), transparent 76%);
+      filter: blur(10px);
+      opacity: .45;
+      top: -120px;
+      transform: rotate(16deg);
+      animation: sweep 9s infinite alternate ease-in-out;
+    }
+
+    @keyframes sweep {
+      from { left: -130px; transform: rotate(18deg); }
+      to { left: calc(100% - 300px); transform: rotate(-15deg); }
+    }
+
+    .hero-wrap {
+      width: min(1180px, 100%);
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 38px;
+      align-items: center;
+      position: relative;
+      z-index: 3;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1px solid rgba(247,200,91,.38);
+      border-radius: 999px;
+      background: rgba(255,255,255,.06);
+      color: var(--gold2);
+      text-transform: uppercase;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: .14em;
+      box-shadow: 0 0 38px rgba(247,200,91,.12);
+    }
+
+    .kicker .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--red2);
+      box-shadow: 0 0 14px var(--red2);
+    }
+
+    h1 {
+      margin: 22px 0 18px;
+      font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+      font-size: clamp(70px, 12vw, 154px);
+      line-height: .82;
+      letter-spacing: .01em;
+      text-transform: uppercase;
+      text-shadow:
+        0 8px 0 #3b050d,
+        0 18px 42px rgba(0,0,0,.70),
+        0 0 60px rgba(255,49,80,.22);
+    }
+
+    h1 span {
+      display: block;
+      color: var(--gold);
+      -webkit-text-stroke: 1px rgba(255,255,255,.25);
+    }
+
+    .hero p {
+      color: rgba(255,242,210,.84);
+      font-size: clamp(18px, 2.2vw, 24px);
+      line-height: 1.55;
+      margin: 0 0 28px;
+      max-width: 720px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .btn {
+      appearance: none;
+      border: 0;
+      padding: 16px 22px;
+      border-radius: 999px;
+      font-weight: 1000;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px) rotate(-1deg); }
+    .btn-primary {
+      color: #15050b;
+      background: linear-gradient(135deg, var(--gold2), var(--gold));
+      box-shadow: 0 18px 42px rgba(247,200,91,.24);
+    }
+    .btn-secondary {
+      color: var(--cream);
+      border: 1px solid rgba(255,255,255,.20);
+      background: rgba(255,255,255,.08);
+    }
+
+    .poster-stack {
+      min-height: 620px;
+      position: relative;
+      perspective: 1100px;
+    }
+
+    .big-ticket {
+      position: absolute;
+      inset: 42px 32px 32px 28px;
+      border-radius: 34px;
+      padding: 30px;
+      background:
+        linear-gradient(140deg, rgba(255,255,255,.10), rgba(255,255,255,.03)),
+        radial-gradient(circle at top left, rgba(247,200,91,.24), transparent 38%),
+        linear-gradient(180deg, #250811, #090306);
+      border: 1px solid rgba(247,200,91,.30);
+      box-shadow: var(--shadow), inset 0 0 0 1px rgba(255,255,255,.06);
+      transform: rotate(4deg) translateZ(0);
+      overflow: hidden;
+    }
+
+    .big-ticket::before,
+    .big-ticket::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 46px;
+      height: 46px;
+      background: var(--bg);
+      border-radius: 50%;
+      transform: translateY(-50%);
+      border: 1px solid rgba(247,200,91,.20);
+    }
+    .big-ticket::before { left: -23px; }
+    .big-ticket::after { right: -23px; }
+
+    .poster-mini {
+      position: absolute;
+      width: 230px;
+      min-height: 310px;
+      border-radius: 24px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(255,255,255,.16);
+      box-shadow: 0 24px 70px rgba(0,0,0,.50);
+      overflow: hidden;
+    }
+    .poster-mini::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      background: linear-gradient(160deg, rgba(255,255,255,.22), transparent 34%);
+      pointer-events: none;
+    }
+    .poster-mini strong {
+      position: relative;
+      z-index: 1;
+      font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+      font-size: 42px;
+      line-height: .9;
+      text-transform: uppercase;
+      letter-spacing: .02em;
+    }
+    .poster-mini small {
+      position: relative;
+      z-index: 1;
+      color: rgba(255,255,255,.86);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+    }
+    .poster-1 { left: 0; top: 10px; background: linear-gradient(155deg, #d90e2a, #260509 70%); transform: rotate(-9deg); }
+    .poster-2 { right: 10px; top: 0; background: linear-gradient(155deg, #0d90c9, #071f34 70%); transform: rotate(9deg); }
+    .poster-3 { left: 50px; bottom: 0; background: linear-gradient(155deg, #7a35ff, #18052b 70%); transform: rotate(7deg); }
+    .poster-4 { right: 34px; bottom: 24px; background: linear-gradient(155deg, #f7c85b, #65260a 70%); color: #18050a; transform: rotate(-6deg); }
+
+    .ticket-content {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 22px;
+    }
+    .ticket-top,
+    .ticket-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      color: rgba(255,242,210,.70);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .ticket-title {
+      align-self: center;
+      text-align: center;
+    }
+    .ticket-title b {
+      display: block;
+      color: var(--gold);
+      font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+      font-size: clamp(52px, 7vw, 88px);
+      line-height: .86;
+      text-transform: uppercase;
+      text-shadow: 0 8px 0 rgba(80,10,20,.85);
+    }
+    .ticket-title em {
+      display: inline-block;
+      margin-top: 18px;
+      font-style: normal;
+      color: rgba(255,242,210,.84);
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .barcode {
+      height: 64px;
+      width: 170px;
+      border-radius: 12px;
+      background: repeating-linear-gradient(90deg, #fff 0 4px, transparent 4px 9px, #fff 9px 12px, transparent 12px 17px);
+      opacity: .70;
+    }
+
+    .marquee {
+      border-top: 1px solid rgba(247,200,91,.28);
+      border-bottom: 1px solid rgba(247,200,91,.28);
+      background: linear-gradient(90deg, rgba(201,21,43,.65), rgba(247,200,91,.18), rgba(38,200,255,.24));
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 16px 0;
+      box-shadow: 0 20px 60px rgba(0,0,0,.25);
+    }
+    .marquee-track {
+      display: inline-block;
+      animation: marquee 28s linear infinite;
+      font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+      font-size: 30px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--cream);
+      text-shadow: 0 3px 0 rgba(0,0,0,.40);
+    }
+    .marquee-track span { margin-right: 50px; }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    section { padding: 86px 16px; }
+    .container { width: min(1180px, 100%); margin: 0 auto; }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 34px;
+      align-items: end;
+      margin-bottom: 34px;
+    }
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      font-size: 13px;
+      font-weight: 1000;
+      letter-spacing: .17em;
+      margin-bottom: 12px;
+    }
+    h2 {
+      margin: 0;
+      font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+      font-size: clamp(42px, 6vw, 78px);
+      line-height: .92;
+      text-transform: uppercase;
+      letter-spacing: .01em;
+      text-shadow: 0 8px 0 rgba(72,8,15,.55);
+    }
+    .lead {
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.72;
+      margin: 0;
+    }
+
+    .strategy-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .strategy-card {
+      position: relative;
+      padding: 26px;
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 20px 50px rgba(0,0,0,.24);
+      overflow: hidden;
+    }
+    .strategy-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 0%, rgba(247,200,91,.20), transparent 40%);
+      pointer-events: none;
+    }
+    .number {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 22px;
+      color: #17050a;
+      background: var(--gold);
+      font-weight: 1000;
+      font-size: 22px;
+      box-shadow: 0 0 34px rgba(247,200,91,.25);
+      transform: rotate(-4deg);
+    }
+    .strategy-card h3,
+    .activation-card h3,
+    .poster-card h3,
+    .timeline-card h3,
+    .check-card h3,
+    .rule-card h3 {
+      margin: 0 0 12px;
+      font-size: 25px;
+      line-height: 1.08;
+      text-transform: uppercase;
+    }
+    .strategy-card p,
+    .activation-card p,
+    .poster-card p,
+    .timeline-card p,
+    .check-card p,
+    .rule-card p {
+      color: var(--muted);
+      line-height: 1.62;
+      margin: 0;
+    }
+
+    .cinema-panel {
+      margin-top: 28px;
+      border-radius: 36px;
+      border: 1px solid rgba(247,200,91,.25);
+      background:
+        radial-gradient(circle at 0 0, rgba(255,49,80,.16), transparent 40%),
+        radial-gradient(circle at 100% 0, rgba(38,200,255,.18), transparent 38%),
+        rgba(255,255,255,.06);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .panel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 22px 26px;
+      border-bottom: 1px dashed rgba(247,200,91,.30);
+      background: rgba(0,0,0,.22);
+    }
+    .lights { display: flex; gap: 8px; }
+    .lights i {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--red2);
+      box-shadow: 0 0 14px currentColor;
+    }
+    .lights i:nth-child(2) { background: var(--gold); }
+    .lights i:nth-child(3) { background: var(--blue); }
+    .panel-title {
+      font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+      text-transform: uppercase;
+      font-size: 28px;
+      letter-spacing: .05em;
+    }
+    .panel-body { padding: 26px; }
+
+    .program-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(220px, 1fr));
+      gap: 16px;
+      overflow-x: auto;
+      padding-bottom: 14px;
+      scrollbar-color: var(--gold) rgba(255,255,255,.08);
+    }
+    .poster-card {
+      min-height: 410px;
+      padding: 18px;
+      border-radius: 24px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.16);
+      box-shadow: 0 18px 50px rgba(0,0,0,.30);
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+    .poster-card:hover { transform: translateY(-7px) rotate(-1deg); box-shadow: 0 30px 90px rgba(0,0,0,.45); }
+    .poster-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 22%, rgba(255,255,255,.25), transparent 34%),
+        linear-gradient(180deg, transparent 0%, rgba(0,0,0,.45) 70%);
+      pointer-events: none;
+    }
+    .poster-card .tag,
+    .poster-card h3,
+    .poster-card p,
+    .poster-card .date-badge { position: relative; z-index: 1; }
+    .tag {
+      align-self: flex-start;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(0,0,0,.35);
+      border: 1px solid rgba(255,255,255,.18);
+      color: rgba(255,255,255,.88);
+      text-transform: uppercase;
+      font-size: 11px;
+      font-weight: 1000;
+      letter-spacing: .13em;
+    }
+    .poster-card h3 {
+      margin-top: auto;
+      font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+      font-size: 44px;
+      line-height: .9;
+      text-shadow: 0 5px 0 rgba(0,0,0,.45);
+    }
+    .poster-card p { font-size: 14px; color: rgba(255,255,255,.78); }
+    .date-badge {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(255,255,255,.26);
+      color: rgba(255,255,255,.88);
+      font-weight: 1000;
+      text-transform: uppercase;
+      font-size: 12px;
+      letter-spacing: .12em;
+    }
+    .p-copa { background: linear-gradient(155deg, #0fa45d, #07371d 58%, #02130a); }
+    .p-pizza { background: linear-gradient(155deg, #d20d2a, #ff9b2e 45%, #2a0706); }
+    .p-oceano { background: linear-gradient(155deg, #16c8ff, #035d91 48%, #06203d); }
+    .p-amigo { background: linear-gradient(155deg, #7a35ff, #ff4fc4 42%, #1a0529); }
+    .p-tequila { background: linear-gradient(155deg, #f7c85b, #b32dff 44%, #0b0313); }
+    .p-festival { background: linear-gradient(155deg, #ff6b35, #3a1305 58%, #120502); }
+    .p-heroi { background: linear-gradient(155deg, #ff3150, #164dff 46%, #09030c); }
+
+    .switcher {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    .switch-box {
+      border-radius: 30px;
+      padding: 28px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.04)),
+        rgba(0,0,0,.22);
+      border: 1px solid rgba(255,255,255,.13);
+      box-shadow: 0 20px 55px rgba(0,0,0,.30);
+    }
+    .toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 20px 0 0;
+    }
+    .toggle-btn {
+      border: 1px solid rgba(247,200,91,.30);
+      color: var(--cream);
+      background: rgba(255,255,255,.06);
+      border-radius: 999px;
+      padding: 12px 14px;
+      cursor: pointer;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .toggle-btn.active {
+      background: var(--gold);
+      color: #17050a;
+      border-color: transparent;
+    }
+    .screen {
+      min-height: 100%;
+      border-radius: 30px;
+      padding: 30px;
+      background:
+        radial-gradient(circle at top right, rgba(255,49,80,.22), transparent 38%),
+        radial-gradient(circle at bottom left, rgba(38,200,255,.18), transparent 40%),
+        #0c0508;
+      border: 1px solid rgba(247,200,91,.25);
+      box-shadow: inset 0 0 70px rgba(0,0,0,.60);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .screen::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 1px dashed rgba(247,200,91,.28);
+      border-radius: 24px;
+      pointer-events: none;
+    }
+    .screen-label {
+      color: var(--gold);
+      font-weight: 1000;
+      text-transform: uppercase;
+      letter-spacing: .15em;
+      font-size: 13px;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 1;
+    }
+    .screen h3 {
+      margin: 0 0 16px;
+      font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+      font-size: clamp(42px, 6vw, 76px);
+      line-height: .88;
+      text-transform: uppercase;
+      position: relative;
+      z-index: 1;
+    }
+    .screen p { margin: 0; color: var(--muted); line-height: 1.65; font-size: 18px; position: relative; z-index: 1; }
+
+    .timeline {
+      display: grid;
+      gap: 18px;
+      position: relative;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 29px;
+      top: 16px;
+      bottom: 16px;
+      width: 4px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--gold), var(--red2), var(--blue), var(--pink));
+      opacity: .6;
+    }
+    .timeline-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: 70px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .timeline-dot {
+      width: 62px;
+      height: 62px;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      background: var(--gold);
+      color: #18050a;
+      font-weight: 1000;
+      box-shadow: 0 0 32px rgba(247,200,91,.30);
+      position: relative;
+      z-index: 1;
+      transform: rotate(-4deg);
+    }
+    .timeline-content {
+      border-radius: 28px;
+      padding: 24px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 18px 50px rgba(0,0,0,.25);
+    }
+    .timeline-date {
+      color: var(--gold);
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 1000;
+      letter-spacing: .14em;
+      margin-bottom: 8px;
+    }
+
+    .activations-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .activation-card {
+      border-radius: 28px;
+      padding: 24px;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.11), rgba(255,255,255,.04)),
+        rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.13);
+      box-shadow: 0 18px 50px rgba(0,0,0,.25);
+      position: relative;
+      overflow: hidden;
+    }
+    .activation-card::after {
+      content: attr(data-icon);
+      position: absolute;
+      right: -8px;
+      bottom: -18px;
+      font-size: 112px;
+      opacity: .12;
+      filter: saturate(1.3);
+    }
+    .activation-card h3 { color: #fff6dc; }
+    .activation-label {
+      align-self: flex-start;
+      padding: 8px 10px;
+      border-radius: 12px;
+      color: #17050a;
+      background: var(--gold);
+      text-transform: uppercase;
+      font-size: 11px;
+      font-weight: 1000;
+      letter-spacing: .12em;
+      transform: rotate(-2deg);
+    }
+
+    .visual-board {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+    .mock-wall {
+      border-radius: 36px;
+      padding: 26px;
+      min-height: 560px;
+      background:
+        linear-gradient(rgba(255,255,255,.03), rgba(255,255,255,.03)),
+        repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 2px, transparent 2px 12px),
+        #10070b;
+      border: 1px solid rgba(247,200,91,.22);
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      transform-style: preserve-3d;
+    }
+    .wall-poster {
+      border-radius: 22px;
+      padding: 18px;
+      min-height: 240px;
+      border: 1px solid rgba(255,255,255,.15);
+      box-shadow: 0 16px 40px rgba(0,0,0,.35);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .wall-poster b {
+      font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+      font-size: 38px;
+      line-height: .9;
+      text-transform: uppercase;
+    }
+    .wall-poster small {
+      font-size: 11px;
+      text-transform: uppercase;
+      font-weight: 1000;
+      letter-spacing: .12em;
+      opacity: .78;
+    }
+    .visual-notes {
+      display: grid;
+      gap: 16px;
+    }
+    .rule-card {
+      border-radius: 28px;
+      padding: 24px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 18px 50px rgba(0,0,0,.18);
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .check-card {
+      border-radius: 28px;
+      padding: 24px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+      min-height: 250px;
+      box-shadow: 0 18px 50px rgba(0,0,0,.22);
+    }
+    .check-card ul {
+      padding-left: 18px;
+      margin: 16px 0 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .check-card li::marker { color: var(--gold); }
+
+    .finale {
+      padding: 105px 16px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .finale::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 30%, rgba(247,200,91,.25), transparent 35%),
+        radial-gradient(circle at 30% 80%, rgba(255,49,80,.23), transparent 35%),
+        radial-gradient(circle at 70% 80%, rgba(38,200,255,.18), transparent 35%);
+      pointer-events: none;
+    }
+    .finale-inner {
+      width: min(980px, 100%);
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .finale h2 { font-size: clamp(54px, 10vw, 132px); }
+    .finale p {
+      color: rgba(255,242,210,.86);
+      font-size: clamp(20px, 2.6vw, 30px);
+      line-height: 1.45;
+      margin: 24px auto 0;
+      max-width: 850px;
+    }
+
+    .footer-inner {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-logo {
+      width: 132px;
+      height: 48px;
+      padding: 6px 10px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(247,200,91,.22);
+    }
+
+    .footer {
+      padding: 30px 16px 44px;
+      text-align: center;
+      color: rgba(255,242,210,.56);
+      border-top: 1px solid rgba(247,200,91,.15);
+    }
+
+    .mobile-only { display: none; }
+
+    @media (max-width: 980px) {
+      .campaign-signature { margin-top: 12px; }
+      .signature-logo { width: 96px; height: 36px; }
+      .logo-watermark { width: 260px; right: -90px; top: 70px; }
+      .hero-logo-seal { width: 104px; height: 104px; top: 70px; }
+      .ticket-logo { width: 98px; height: 40px; }
+      .nav-inner { height: auto; padding: 16px 0; flex-direction: column; align-items: flex-start; }
+      .nav-links { display: flex; flex-wrap: wrap; gap: 12px; }
+      .nav a { margin-left: 0; }
+      .hero-wrap,
+      .section-head,
+      .switcher,
+      .visual-board { grid-template-columns: 1fr; }
+      .poster-stack { min-height: 500px; }
+      .big-ticket { inset: 72px 10px 36px; }
+      .poster-mini { width: 190px; min-height: 255px; }
+      .poster-mini strong { font-size: 33px; }
+      .strategy-grid,
+      .activations-grid,
+      .checklist-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      section { padding: 64px 16px; }
+      .hero { padding-top: 50px; }
+      .poster-stack { min-height: 450px; }
+      .poster-mini { width: 160px; min-height: 220px; padding: 16px; }
+      .poster-mini strong { font-size: 27px; }
+      .poster-1 { left: 4px; top: 0; }
+      .poster-2 { right: 2px; top: 12px; }
+      .poster-3 { left: 16px; bottom: 4px; }
+      .poster-4 { right: 0; bottom: 20px; }
+      .big-ticket { inset: 78px 12px 54px; padding: 22px; }
+      .ticket-top, .ticket-bottom { font-size: 9px; }
+      .barcode { width: 110px; height: 48px; }
+      .strategy-grid,
+      .activations-grid,
+      .checklist-grid { grid-template-columns: 1fr; }
+      .panel-top { align-items: flex-start; flex-direction: column; }
+      .timeline-card { grid-template-columns: 56px 1fr; }
+      .timeline::before { left: 24px; }
+      .timeline-dot { width: 52px; height: 52px; border-radius: 16px; font-size: 13px; }
+      .mock-wall { grid-template-columns: 1fr; }
+      .desktop-only { display: none; }
+      .mobile-only { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="nav">
+      <div class="nav-inner">
+        <div class="brand"><div class="brand-mark brand-logo"><img src="https://i.imgur.com/67IoznZ.png" alt="Logo Hollywood Inn" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"><span>HI</span></div><span>Hollywood Inn apresenta</span></div>
+        <nav class="nav-links" aria-label="Navegação principal">
+          <a href="#conceito">Conceito</a>
+          <a href="#programacao">Programação</a>
+          <a href="#virada">Virada Copa</a>
+          <a href="#ativacoes">Ativações</a>
+          <a href="#visual">Visual</a>
+          <a href="#producao">Produção</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="topo">
+        <div class="spotlight" aria-hidden="true"></div>
+        <div class="hero-wrap">
+          <div>
+            <div class="logo-watermark" aria-hidden="true"><img src="https://i.imgur.com/VzG4QPH.png" alt=""></div>
+            <div class="kicker"><span class="dot"></span> Campanha Julho 2026</div>
+            <div class="campaign-signature"><div class="signature-logo"><img src="https://i.imgur.com/67IoznZ.png" alt="Hollywood Inn"></div><span>apresenta</span></div>
+            <h1>Julho <span>em Cartaz</span></h1>
+            <p>O mês em que cada semana vira uma estreia no Hollywood Inn. Uma temporada de Copa, pizza, amigos, drinks, cultura pop e experiências que fazem a loja parecer uma programação viva.</p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="#programacao">Ver programação</a>
+              <a class="btn btn-secondary" href="#ativacoes">Explorar ativações</a>
+            </div>
+          </div>
+
+          <div class="poster-stack" aria-label="Composição visual de cartazes da campanha">
+            <div class="hero-logo-seal"><img src="https://i.imgur.com/oZuUIBe.png" alt="Hollywood Inn"></div>
+            <div class="poster-mini poster-1"><small>Estreia da semana</small><strong>A Copa do Mundo ainda está em cartaz</strong></div>
+            <div class="poster-mini poster-2"><small>Sessão família</small><strong>Moana e uma Aventura no Oceano</strong></div>
+            <div class="poster-mini poster-3"><small>Noite especial</small><strong>Noite da Tequila</strong></div>
+            <div class="poster-mini poster-4"><small>Final de temporada</small><strong>É tempo de Homem-Aranha</strong></div>
+            <div class="big-ticket">
+              <div class="ticket-content">
+                <div class="ticket-top"><span>Entrada liberada</span><div class="ticket-logo"><img src="https://i.imgur.com/67IoznZ.png" alt="Hollywood Inn"></div><span>Sessão especial</span></div>
+                <div class="ticket-title"><b>Escolha sua cena</b><em>Comida, cinema e experiência no mesmo roteiro.</em></div>
+                <div class="ticket-bottom"><span>Hollywood Inn</span><div class="barcode" aria-hidden="true"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>A Pizza das Tartarugas Ninjas</span><span>Copa do Mundo em cartaz</span><span>Friends na Hollywood Inn</span><span>Noite da Tequila</span><span>Moana e uma Aventura no Oceano</span><span>É tempo de Homem-Aranha</span><span>Festival Gastronômico de Rio das Ostras</span>
+          <span>A Pizza das Tartarugas Ninjas</span><span>Copa do Mundo em cartaz</span><span>Friends na Hollywood Inn</span><span>Noite da Tequila</span><span>Moana e uma Aventura no Oceano</span><span>É tempo de Homem-Aranha</span><span>Festival Gastronômico de Rio das Ostras</span>
+        </div>
+      </div>
+
+      <section id="conceito">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">A grande sacada</div>
+              <h2>Não é um mês de posts. É uma temporada.</h2>
+            </div>
+            <p class="lead">A campanha transforma o Hollywood Inn em um cinema gastronômico vivo. Em vez de vender pratos isolados, a marca apresenta sessões especiais ao longo de julho. O público não escolhe só o que comer. Ele escolhe qual cena quer viver.</p>
+          </div>
+
+          <div class="strategy-grid">
+            <article class="strategy-card">
+              <div class="number">01</div>
+              <h3>Camada fixa</h3>
+              <p>A base que segura o mês inteiro: pizza, aventura tropical, amigos, tequila, herói urbano e festival gastronômico. Mesmo sem Copa, julho continua forte.</p>
+            </article>
+            <article class="strategy-card">
+              <div class="number">02</div>
+              <h3>Camada variável</h3>
+              <p>A Copa fica em cartaz enquanto fizer sentido. Se o Brasil continuar, ela vira blockbuster. Se sair, entra a virada: outra sessão assume o protagonismo.</p>
+            </article>
+            <article class="strategy-card">
+              <div class="number">03</div>
+              <h3>Camada local</h3>
+              <p>No fim do mês, Rio das Ostras respira gastronomia. O Hollywood Inn entra como a experiência mais cinematográfica da cidade.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="programacao">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Programação oficial</div>
+              <h2>As sessões especiais de julho.</h2>
+            </div>
+            <p class="lead">Cada tema vira um cartaz, uma ativação e um motivo para visitar a casa. O mês ganha ritmo de cinema: estreia, expectativa, sessão extra e fechamento épico.</p>
+          </div>
+
+          <div class="cinema-panel">
+            <div class="panel-top">
+              <div class="lights"><i></i><i></i><i></i></div>
+              <div class="panel-title">Filmes em Cartaz</div>
+              <div class="lights desktop-only"><i></i><i></i><i></i></div>
+            </div>
+            <div class="panel-body">
+              <div class="program-grid">
+                <article class="poster-card p-copa">
+                  <div class="tag">01 a 09/07</div>
+                  <div>
+                    <h3>A Copa do Mundo ainda está em cartaz</h3>
+                    <p>Torcida, grupos, adrenalina e a melhor sessão para assistir aos jogos.</p>
+                  </div>
+                  <div class="date-badge"><span>Sessão torcida</span><span>ao vivo</span></div>
+                </article>
+                <article class="poster-card p-pizza">
+                  <div class="tag">10/07</div>
+                  <div>
+                    <h3>A Pizza das Tartarugas Ninjas</h3>
+                    <p>Dia da Pizza com desconto, foto na mesa e clima nostálgico de cultura pop.</p>
+                  </div>
+                  <div class="date-badge"><span>A Pizza das Tartarugas Ninjas</span><span>estreia</span></div>
+                </article>
+                <article class="poster-card p-oceano">
+                  <div class="tag">10/07</div>
+                  <div>
+                    <h3>Moana e uma Aventura no Oceano</h3>
+                    <p>Férias, família, drinks coloridos, ilha, mar e uma aventura de sabor no clima do oceano.</p>
+                  </div>
+                  <div class="date-badge"><span>Sessão oceano</span><span>família</span></div>
+                </article>
+                <article class="poster-card p-amigo">
+                  <div class="tag">20/07</div>
+                  <div>
+                    <h3>Friends na Hollywood Inn</h3>
+                    <p>Dia do Amigo com grupos, fotos, sofá, mesa cheia e lembrança compartilhada.</p>
+                  </div>
+                  <div class="date-badge"><span>Friends</span><span>grupo</span></div>
+                </article>
+                <article class="poster-card p-tequila">
+                  <div class="tag">24/07</div>
+                  <div>
+                    <h3>Noite da Tequila</h3>
+                    <p>Noite de tequila com neon, dados, bar, luz baixa e clima premium.</p>
+                  </div>
+                  <div class="date-badge"><span>maiores de 18</span><span>noite</span></div>
+                </article>
+                <article class="poster-card p-festival">
+                  <div class="tag">30/07 a 02/08</div>
+                  <div>
+                    <h3>Festival Gastronômico de Rio das Ostras</h3>
+                    <p>A cidade em temporada gastronômica e o Hollywood Inn como parada obrigatória.</p>
+                  </div>
+                  <div class="date-badge"><span>Festival</span><span>cidade</span></div>
+                </article>
+                <article class="poster-card p-heroi">
+                  <div class="tag">31/07</div>
+                  <div>
+                    <h3>É tempo de Homem-Aranha</h3>
+                    <p>Fechamento urbano, geek e instagramável com estética de cidade, vermelho, azul e clima de herói em ação.</p>
+                  </div>
+                  <div class="date-badge"><span>É tempo de Homem-Aranha</span><span>finale</span></div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="virada">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Campanha anti-refém</div>
+              <h2>A Copa entra, mas não manda no mês.</h2>
+            </div>
+            <p class="lead">A campanha já nasce com dois caminhos. Assim, o Hollywood Inn aproveita a energia da Copa sem depender do resultado do Brasil para manter o calendário vivo.</p>
+          </div>
+
+          <div class="switcher">
+            <div class="switch-box">
+              <h3>Escolha o cenário da campanha</h3>
+              <p class="lead" style="font-size:16px; margin-top:10px;">Use esse bloco como argumento de apresentação para mostrar que a estratégia está preparada para ganhar nos dois cenários.</p>
+              <div class="toggle-row">
+                <button class="toggle-btn active" data-mode="brasil">Brasil vivo</button>
+                <button class="toggle-btn" data-mode="virada">Brasil eliminado</button>
+              </div>
+            </div>
+            <div class="screen" id="screen">
+              <div class="screen-label">Sessão principal</div>
+              <h3 id="screenTitle">A final está chegando. E o seu lugar na plateia é aqui.</h3>
+              <p id="screenText">Se o Brasil avançar, a Copa vira o grande blockbuster de julho. A comunicação cresce em cima de reserva, mesa de grupo, torcida, caipirinha a cada gol e clima de final de filme.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="roteiro">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Roteiro do mês</div>
+              <h2>O calendário contado como uma história.</h2>
+            </div>
+            <p class="lead">O segredo é fazer o público sentir que a programação evolui. A campanha começa com Copa, abre espaço para pizza e aventura, vira encontro de amigos, ganha noite premium e fecha com cultura pop e gastronomia local.</p>
+          </div>
+
+          <div class="timeline">
+            <article class="timeline-card">
+              <div class="timeline-dot">01</div>
+              <div class="timeline-content">
+                <div class="timeline-date">01 a 09 de julho</div>
+                <h3>A Copa do Mundo ainda está em cartaz</h3>
+                <p>Frase-guia: “Enquanto a Copa está em cartaz, a melhor sessão é no Hollywood Inn.” Mantém as ativações de junho com cara de continuação.</p>
+              </div>
+            </article>
+            <article class="timeline-card">
+              <div class="timeline-dot">02</div>
+              <div class="timeline-content">
+                <div class="timeline-date">10 de julho</div>
+                <h3>A Pizza das Tartarugas Ninjas + Moana e uma Aventura no Oceano</h3>
+                <p>A pizza vira estrela, com estética de mar, ilha, fogo, férias, família e drinks coloridos. A comunicação fica nostálgica, saborosa e compartilhável.</p>
+              </div>
+            </article>
+            <article class="timeline-card">
+              <div class="timeline-dot">03</div>
+              <div class="timeline-content">
+                <div class="timeline-date">11 a 19 de julho</div>
+                <h3>Reta final da Copa</h3>
+                <p>Com Brasil vivo: “A Grande Final em Cartaz”. Com Brasil fora: “O Brasil saiu de cartaz, mas julho ainda tem muita estreia.”</p>
+              </div>
+            </article>
+            <article class="timeline-card">
+              <div class="timeline-dot">04</div>
+              <div class="timeline-content">
+                <div class="timeline-date">20 de julho</div>
+                <h3>Dia do Amigo</h3>
+                <p>O foco é grupo. Chame seu elenco, ocupe a mesa, registre a cena e transforme o encontro em conteúdo espontâneo.</p>
+              </div>
+            </article>
+            <article class="timeline-card">
+              <div class="timeline-dot">05</div>
+              <div class="timeline-content">
+                <div class="timeline-date">24 de julho</div>
+                <h3>Noite da Tequila</h3>
+                <p>A campanha troca a luz do salão: neon, dados, bar, Las Vegas, clima adulto e drinks como protagonistas da noite.</p>
+              </div>
+            </article>
+            <article class="timeline-card">
+              <div class="timeline-dot">06</div>
+              <div class="timeline-content">
+                <div class="timeline-date">30 de julho a 02 de agosto</div>
+                <h3>Festival Gastronômico de Rio das Ostras</h3>
+                <p>Rio das Ostras entra em temporada gastronômica. O Hollywood Inn se posiciona como a experiência que parece cena de cinema.</p>
+              </div>
+            </article>
+            <article class="timeline-card">
+              <div class="timeline-dot">07</div>
+              <div class="timeline-content">
+                <div class="timeline-date">31 de julho</div>
+                <h3>É tempo de Homem-Aranha</h3>
+                <p>É tempo de entrar em cena com estética urbana, jovem, geek e altamente instagramável.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="ativacoes">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Experiência na loja</div>
+              <h2>Ativações físicas para a campanha sair da tela.</h2>
+            </div>
+            <p class="lead">A loja precisa parecer que está viva. A pessoa entra e entende rápido: “em julho, aqui sempre tem uma cena acontecendo”.</p>
+          </div>
+
+          <div class="activations-grid">
+            <article class="activation-card" data-icon="🎟️">
+              <span class="activation-label">mês inteiro</span>
+              <div><h3>Bilheteria do Hollywood Inn</h3><p>Entrada com clima de cinema, tapete vermelho e ingresso físico da campanha: “Você entrou em cartaz no Hollywood Inn”.</p></div>
+            </article>
+            <article class="activation-card" data-icon="🎬">
+              <span class="activation-label">mural fixo</span>
+              <div><h3>Filmes em Cartaz</h3><p>Parede com pôsteres falsos das sessões do mês. Toda semana, o cartaz principal muda e a loja parece em atualização constante.</p></div>
+            </article>
+            <article class="activation-card" data-icon="📕">
+              <span class="activation-label">recorrência</span>
+              <div><h3>Passaporte de Sessões</h3><p>Cada visita ganha um carimbo. Com 3 ou 4 sessões, o cliente libera um brinde simples e volta para completar a coleção.</p></div>
+            </article>
+            <article class="activation-card" data-icon="💚">
+              <span class="activation-label">aventura tropical</span>
+              <div><h3>O Coração da Ilha</h3><p>Um símbolo escondido embaixo de uma cadeira. Em certo momento da noite, a brincadeira é anunciada e quem encontrar ganha um prêmio.</p></div>
+            </article>
+            <article class="activation-card" data-icon="🍕">
+              <span class="activation-label">10/07</span>
+              <div><h3>A Pizza das Tartarugas Ninjas</h3><p>Desconto nas pizzas atrelado ao compartilhamento de foto ou vídeo da mesa. A pizza vira atriz principal da noite.</p></div>
+            </article>
+            <article class="activation-card" data-icon="🛋️">
+              <span class="activation-label">20/07</span>
+              <div><h3>Friends na Hollywood Inn</h3><p>Mesa com maior elenco ou foto mais criativa no sofá ganha brinde. Uma ação leve, coletiva e feita para Stories.</p></div>
+            </article>
+            <article class="activation-card" data-icon="🎲">
+              <span class="activation-label">24/07</span>
+              <div><h3>Noite da Tequila</h3><p>Noite de tequila com dados cenográficos, luz baixa, neon, cardápio especial e mesa com plaquinha “essa cena é para maiores”.</p></div>
+            </article>
+            <article class="activation-card" data-icon="🏙️">
+              <span class="activation-label">31/07</span>
+              <div><h3>Cena Invertida</h3><p>Espaço de foto com prédios de cabeça para baixo, moldura inclinada, luzes urbanas, vermelho, azul e clima de Homem-Aranha.</p></div>
+            </article>
+            <article class="activation-card" data-icon="📌">
+              <span class="activation-label">dados + interação</span>
+              <div><h3>Qual sessão combina com você?</h3><p>Totem com opções de voto: pizza, Copa, drinks, amigos, experiência ou Instagram. Simples, visual e útil para leitura de público.</p></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="visual">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Direção visual</div>
+              <h2>Extravagante, caricato e com cara de cinema.</h2>
+            </div>
+            <p class="lead">A estética precisa parecer trailer, bilheteria, cartaz antigo, neon de cinema e parque temático gastronômico. Tudo com exagero visual, títulos grandes e muito produto roubando a cena.</p>
+          </div>
+
+          <div class="visual-board">
+            <div class="mock-wall">
+              <div class="wall-poster p-pizza"><small>cartaz da semana</small><b>A Pizza das Tartarugas Ninjas</b></div>
+              <div class="wall-poster p-oceano"><small>sessão férias</small><b>Moana e uma Aventura no Oceano</b></div>
+              <div class="wall-poster p-tequila"><small>sessão extra</small><b>Noite da Tequila</b></div>
+              <div class="wall-poster p-heroi"><small>finale</small><b>É tempo de Homem-Aranha</b></div>
+            </div>
+
+            <div class="visual-notes">
+              <article class="rule-card">
+                <h3>Tom visual</h3>
+                <p>Preto cinema, vermelho tapete, dourado Oscar, neon azul, magenta, luz de letreiro, pôsteres inclinados e textura de filme. Tudo com presença, humor e exagero controlado.</p>
+              </article>
+              <article class="rule-card">
+                <h3>Produto em primeiro plano</h3>
+                <p>A experiência é o cenário. Mas quem rouba a cena são pizzas, hambúrgueres, drinks, petiscos, mesa cheia, close de queijo, gelo, copo, fumaça e slow motion.</p>
+              </article>
+              <article class="rule-card">
+                <h3>Cuidado com marcas famosas</h3>
+                <p>Nas peças comerciais, usar inspiração estética sem usar logos, personagens oficiais, máscaras, nomes ou artes protegidas. O caminho seguro é criar universos próprios: aventura tropical, herói urbano, sessão pizza e noite de cassino.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="producao">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Checklist prático</div>
+              <h2>O que precisa existir para a campanha acontecer.</h2>
+            </div>
+            <p class="lead">Esse bloco ajuda a transformar a ideia em operação. A campanha fica mais forte quando o físico, o digital e o salão contam a mesma história.</p>
+          </div>
+
+          <div class="checklist-grid">
+            <article class="check-card">
+              <h3>Impressos</h3>
+              <ul>
+                <li>Ingressos da campanha</li>
+                <li>Passaporte de sessões</li>
+                <li>Cartazes da semana</li>
+                <li>Placas de mesa</li>
+                <li>Adesivos ou carimbos</li>
+              </ul>
+            </article>
+            <article class="check-card">
+              <h3>Cenografia</h3>
+              <ul>
+                <li>Bilheteria na entrada</li>
+                <li>Mural de pôsteres</li>
+                <li>Tapete vermelho ou faixa</li>
+                <li>Espaço “cena invertida”</li>
+                <li>Neon e luz baixa na tequila</li>
+              </ul>
+            </article>
+            <article class="check-card">
+              <h3>Operação</h3>
+              <ul>
+                <li>Regras de desconto da pizza</li>
+                <li>Prêmios do passaporte</li>
+                <li>Prêmio do coração escondido</li>
+                <li>Reserva para jogos</li>
+                <li>Orientação da equipe</li>
+              </ul>
+            </article>
+            <article class="check-card">
+              <h3>Conteúdo</h3>
+              <ul>
+                <li>Reels de abertura</li>
+                <li>Stories diários de sessão</li>
+                <li>Cartaz da semana no feed</li>
+                <li>Registro das ativações</li>
+                <li>Prova social dos clientes</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="finale">
+        <div class="finale-inner">
+          <div class="eyebrow">Fechamento da apresentação</div>
+          <h2>Qual sessão você vai escolher?</h2>
+          <p>Julho em Cartaz não vende apenas comida. Vende motivo para voltar, registrar, chamar amigos e sentir que o Hollywood Inn é o lugar onde a cidade vive uma cena diferente a cada semana.</p>
+          <div class="cta-row" style="justify-content:center; margin-top:32px;">
+            <a class="btn btn-primary" href="#topo">Voltar ao início</a>
+            <a class="btn btn-secondary" href="#ativacoes">Rever ativações</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner"><div class="footer-logo"><img src="https://i.imgur.com/67IoznZ.png" alt="Hollywood Inn"></div><div>Hollywood Inn apresenta: Julho em Cartaz. Uma temporada de experiências gastronômicas em cena.</div></div>
+    </footer>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('.toggle-btn');
+    const title = document.getElementById('screenTitle');
+    const text = document.getElementById('screenText');
+    const screen = document.getElementById('screen');
+
+    const states = {
+      brasil: {
+        label: 'Sessão principal',
+        title: 'A final está chegando. E o seu lugar na plateia é aqui.',
+        text: 'Se o Brasil avançar, a Copa vira o grande blockbuster de julho. A comunicação cresce em cima de reserva, mesa de grupo, torcida, caipirinha a cada gol e clima de final de filme.',
+        bg: 'radial-gradient(circle at top right, rgba(15,164,93,.26), transparent 38%), radial-gradient(circle at bottom left, rgba(247,200,91,.20), transparent 40%), #07120b'
+      },
+      virada: {
+        label: 'Mudança de sessão',
+        title: 'O Brasil saiu de cartaz. Mas julho ainda tem muita estreia.',
+        text: 'Se o Brasil for eliminado, a campanha muda o foco sem perder energia. Entram pizza, amigos, drinks, férias, cinema e festival gastronômico como protagonistas da programação.',
+        bg: 'radial-gradient(circle at top right, rgba(255,49,80,.26), transparent 38%), radial-gradient(circle at bottom left, rgba(38,200,255,.20), transparent 40%), #0c0508'
+      }
+    };
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const state = states[btn.dataset.mode];
+        document.querySelector('.screen-label').textContent = state.label;
+        title.textContent = state.title;
+        text.textContent = state.text;
+        screen.style.background = state.bg;
+      });
+    });
+  </script>
+</body>
+</html>
